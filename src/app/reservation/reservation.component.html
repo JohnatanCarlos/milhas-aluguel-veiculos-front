@@ -1,0 +1,17 @@
+<div class="container reservation">
+  <!-- <div class="reservation__steps">
+    <p-steps [model]="items" [activeIndex]="currentStep"></p-steps>
+  </div> -->
+
+  <div class="row pb-5">
+    <div class="col-12 col-lg-8">
+      <!-- ADICIONAIS -->
+      <app-rates-additional />
+    </div>
+
+    <!-- RESUMO DA RESERVA -->
+    <div class="col-12 col-lg-4">
+      <app-reservation-summary [dataGroup]="dataGroup" [accessorys]="accessorys" [additionals]="additionals" />
+    </div>
+  </div>
+</div>

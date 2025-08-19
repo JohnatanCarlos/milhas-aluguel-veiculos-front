@@ -1,0 +1,68 @@
+
+<div class="box-group-car" [@flipState]="flippedBox ? 'active' : 'inactive'">
+  <div class="box-group-car__side box-group-car__front">
+    <p><strong>Fiat Mobi 1.0, Renault Kwid 1.0 ou similar*</strong></p>
+    <p>{{dataGroups?.grupoVeiculo?.grupo}} - {{dataGroups?.grupoVeiculo?.nome}}</p>
+
+    <p-carousel
+      orientation="horizontal"
+      [value]="dataGroups?.grupoVeiculo?.veiculos"
+      [showNavigators]="true">
+      <ng-template let-veiculo pTemplate="grupo">
+        <img src="{{ veiculo.urlImagem }}" alt="" width="100%" />
+      </ng-template>
+    </p-carousel>
+
+    <div class="box-group-car__front-value my-3" *ngIf="showValue">
+      <div>A partir de</div>
+      <span> R$ </span>
+      <span><strong>124,75</strong></span>
+      <span> /dia </span>
+      <div class="box-group-car__text--small">
+        *Proteções e taxa de aluguel ({{ dataGroups.tarifa.percentualTaxaServico }}%) ainda não está inclusa nesse valor.
+      </div>
+    </div>
+
+    <button
+      mat-flat-button
+      color="primary"
+      class="col-12 mb-3"
+      *ngIf="showBtnSelectGroup"
+      (click)="nextStep(dataGroups.id)">
+      ESCOLHER GRUPO
+    </button>
+    <button
+      mat-button
+      class="col-12 mb-3"
+      (click)="onFlipBox()">
+      Mostrar detalhes
+    </button>
+
+    <div class="box-group-car__text--small">
+      *Sua reserva garante um dos modelos de carro acima, estando sujeito à disponibilidade da agência.
+    </div>
+  </div>
+
+  <div class="box-group-car__side box-group-car__back">
+    <p><strong>Fiat Mobi 1.0, Renault Kwid 1.0 ou similar*</strong></p>
+    <p>{{dataGroups?.grupoVeiculo?.grupo}} - {{dataGroups?.grupoVeiculo?.nome}}</p>
+
+    <div class="row">
+      @for(detail of details; track detail.codigoAcessorio) {
+        <div class="col-6">
+          <div class="box-group-car__back-details">
+            <i class="pi {{ detail.icon }}"></i>
+            <span>{{ detail.descricao }}</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button
+      mat-button
+      class="col-12 mb-3"
+      (click)="onFlipBox()">
+      Esconder detalhes
+    </button>
+  </div>
+</div>

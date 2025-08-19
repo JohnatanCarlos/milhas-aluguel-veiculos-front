@@ -1,0 +1,22 @@
+<div class="container-fluid home">
+  <div class="home__banner">
+    <video autoplay muted loop>
+      <source src="assets/videos/comercial_banner.webm" type="video/webm"/>
+    </video>
+  </div>
+
+  <!-- TODO: CONHEÇA NOSSA FROTA -->
+  <!-- <div class="container-fluid meet-fleet">
+    <div class="container">
+      <h1>Conheça a nossa Frota</h1>
+      <p>As melhores condições para você reservar e aproveitar</p>
+
+      <app-carousel [dataSource]="cars" [slidesPerView]="1"></app-carousel>
+      <button mat-stroked-button class="btn-check-all">CONFIRA TODOS OS GRUPOS</button>
+    </div>
+  </div> -->
+
+  <app-find-out-more [options]="cardDataFindOutMore"></app-find-out-more>
+
+  <!-- TODO: DESTINOS PARA DESCOBRIR -->
+</div>

@@ -1,0 +1,12 @@
+<div class="container reservation-groups">
+  <h1>Escolha o grupo de carros que melhor te atende</h1>
+  <!-- TODO: Implementar loading aqui -->
+
+  <div class="row">
+    @if(groupsAvailables.length) {
+      @for(group of groupsAvailables; track group.id) {
+        <app-box-group-car class="col-12 col-md-6 col-lg-4" [dataGroups]="group" />
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,112 @@
+@use 'main' as *;
+
+.header {
+  padding: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  max-width: 1320px;
+  background-color: $color-background-dark;
+  border-radius: 0 0 spacing-stack(stack-18) spacing-inline(inline-18);
+  margin-bottom: spacing-stack(big);
+
+  &__nav {
+    @include display-flex($justify-content: center, $align-items: center);
+    background-color: $color-base-primary;
+    border-radius: 0 0 spacing-stack(stack-18) spacing-inline(inline-18);
+    padding: 15px 30px;
+
+    img {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    ul {
+      @include display-flex($justify-content: center, $align-items: center);
+
+      margin: 0;
+      list-style-type: none;
+    }
+
+    ul li a {
+      margin: 0 spacing-inline(big);
+      text-decoration: none;
+      color: $neutral-color-0;
+    }
+
+    &-access {
+      > div {
+        @include display-flex($align-items: center);
+        padding: spacing-stack(xxx-small) 0;
+        font-size: 13px;
+        color: $neutral-color-1;
+        cursor: pointer;
+      }
+
+      > div:nth-child(3)  {
+        display: none;
+      }
+
+      i {
+        color: $color-base-emphasis;
+        font-size: 16px;
+        padding-right: spacing-inline(x-small);
+      }
+    }
+  }
+
+  &__search {
+    form {
+      margin: spacing-inset(big);
+    }
+  }
+}
+
+.header-overlap-search {
+  position: relative;
+  padding: 0;
+  z-index: 1;
+  max-width: 1320px;
+  background-color: $color-background-dark;
+  border-radius: 0 0 spacing-stack(stack-18) spacing-inline(inline-18);
+  margin-bottom: spacing-stack(big);
+}
+
+@media (max-width: 992px) {
+  .header__nav {
+    img {
+      width: 70%;
+    }
+
+    > ul {
+      display: none;
+    }
+
+    &-access {
+      @include display-flex($justify-content: space-between, $align-items: center);
+
+      > div:first-child {
+        display: none;
+      }
+
+      > div:nth-child(3) {
+        display: block;
+      }
+
+      > div > i {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .header__nav {
+    padding: 15px 10px;
+
+    img {
+      width: 120px;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@use 'main' as *;
+
+.find-out-more {
+  color: $color-base-primary;
+
+  &__card {
+    @include display-flex($align-items: center);
+    padding: spacing-inset(xx-big);
+  }
+
+  &__icon {
+    @include display-flex($justify-content: center, $align-items: center);
+
+    background-color: $color-base-secondary;
+    border-radius: 50%;
+    padding: spacing-inset(x-big);
+    margin-right: spacing-inline(big);
+
+    i {
+      font-size: 3rem;
+    }
+  }
+
+  &__link {
+    font-weight: bold;
+    text-decoration: underline;
+    color: $color-background-dark;
+    cursor: pointer;
+  }
+}

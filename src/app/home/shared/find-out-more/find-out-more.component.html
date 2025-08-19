@@ -1,0 +1,17 @@
+<div class="container find-out-more">
+  <div class="row">
+    @for (card of options; track $index) {
+      <div class="col find-out-more__card">
+        <div class="find-out-more__icon">
+          <i class="{{ card.icon }}"></i>
+        </div>
+
+        <div>
+          <p><strong>{{ card.title }}</strong></p>
+          <p>{{ card.description }}</p>
+          <p class="find-out-more__link">{{ card.buttonText }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>

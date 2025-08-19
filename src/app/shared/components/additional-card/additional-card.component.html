@@ -1,0 +1,21 @@
+@for(additional of additionals; track additional.id) {
+  <div class="col-12 additional-card">
+    <div class="additional-card__header">
+      <div class="additional-card__header-title">
+        <i class="pi pi-qrcode"></i>
+        <span>{{additional.title}}</span>
+      </div>
+
+      <div class="additional-card__header-title">
+        <div class="additional-card__header-value">R$ {{additional.value}} / dia</div>
+        <input id="adicional-check" type="checkbox" (change)="handleCheckboxChange($event, additional)"/>
+      </div>
+    </div>
+
+    @if(additional.description){
+      <div class="additional-card__footer">
+        <p><small>{{additional.description}}</small></p>
+      </div>
+    }
+  </div>
+}

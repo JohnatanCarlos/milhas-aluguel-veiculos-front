@@ -1,0 +1,17 @@
+@for(accessory of accessories; track accessory.id) {
+  <div class="accessory-card">
+    <div class="accessory-card__info">
+      <div class="accessory-card__info-title">
+        <i class="pi pi-qrcode"></i>
+        <span>{{accessory?.title}}</span>
+      </div>
+      <p>R$ <span>{{accessory?.value}}</span> / dia (unidade)</p>
+    </div>
+
+    <div class="accessory-card__count">
+      <i class="pi pi-minus" (click)="updateCountValue('minus', accessory)"></i>
+      <span>{{accessory.quantity}}</span>
+      <i class="pi pi-plus" (click)="updateCountValue('plus', accessory)"></i>
+    </div>
+  </div>
+}

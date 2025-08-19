@@ -1,0 +1,50 @@
+@use 'main' as *;
+
+.accessory-card {
+  @include display-flex($justify-content: space-between);
+
+  border: 1px solid $color-border-one;
+  border-radius: spacing-stack(x-small);
+  margin: spacing-stack(x-small) 0;
+  padding: 15px 30px;
+  height: auto;
+
+  &__info {
+    span {
+      font-size: 14pt;
+    }
+
+    p {
+      margin: 0; //TODO: REMOVER
+    }
+
+    &-title {
+       @include display-flex($align-items: center, $justify-content: space-between);
+      padding-bottom: spacing-stack(x-small);
+
+      i {
+        font-size: 25px;
+      }
+
+      span {
+        font-weight: 600;
+        font-size: 12pt;
+        padding: 0 spacing-inline(medium);
+      }
+    }
+  }
+
+  &__count {
+    @include display-flex($align-items: center, $justify-content: space-between);
+
+    i {
+      font-size: 8pt;
+      cursor: pointer;
+    }
+
+    span {
+      font-size: 18pt;
+      margin: spacing-stack(xx-small);
+    }
+  }
+}

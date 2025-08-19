@@ -1,0 +1,16 @@
+
+<div *ngIf="isShowAdditional">
+  <h1>Deixe seu aluguel ainda mais completo</h1>
+
+  <!-- Adicionais de proteçóes -->
+  <div class="col-12 py-3">
+    <h3>Fique livre de preocupações! Conheça e inclua os nossos adicionais na sua reserva</h3>
+    <app-additional-card [additionals]="additionals" (totalAditional)="setAccessory($event)" />
+  </div>
+
+  <!-- Acessórios -->
+  <div class="col-12 p-0">
+    <h3>Adicione acessórios para sua praticidade e conforto (sujeitos a disponibilidade na agência)</h3>
+    <app-accessory-card [accessories]="accessories" (totalAccessory)="setAdditional($event)" />
+  </div>
+</div>
